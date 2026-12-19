@@ -1,0 +1,39 @@
+{
+  "name": "dsh-body-live",
+  "version": "0.4.0-beta.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "adapter.mjs",
+    "reminder-adapter.mjs",
+    "wake-session.mjs",
+    "client.js",
+    "binding.mjs",
+    "binding-store.mjs",
+    "four-clocks",
+    "setup.mjs",
+    "clock"
+  ],
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "setup": "node setup.mjs"
+  }
+}
