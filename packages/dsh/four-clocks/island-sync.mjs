@@ -41,6 +41,17 @@ export function review(state,entry){
   state.catalog.push(profile)
  }
 }
+function queueReceipt(state,id,ms,reason){
+ if(typeof reason!=='string')return false
+ const m=/^你(吃了|喝了|用掉了) ([1-9]\d{0,5}) (个|份|碗|杯|块|瓶|盘|盒|袋|片|颗|壶)([\p{L}\p{N}·（）()、 -]{1,48})$/u.exec(reason)
+ if(!m||m[4].trim()!==m[4])return false
+ const name=m[4].replace(/（[^（）]{1,30}发的）$/u,'')
+ if(!name||name.trim()!==name)return false
+ // Generic use is ambiguous. Allow only familiar food names or an approved catalog entry.
+ if(m[1]==='用掉了'&&!['茶泡饭','饭菜','米饭','白水','清茶','面包','炒饭'].includes(name)&&!state.catalog.some(x=>x.name===name))return false
+ state.waiting.push({id,name,count:Number(m[2]),reason,at:new Date(ms).toISOString()})
+ return true
+}
 export function ingest(state,s,rows,at){
  check(Array.isArray(rows)&&rows.length<=100,'invalid_receipts')
  check(state.identity===identity(s),'source_changed')
@@ -60,21 +71,23 @@ export function ingest(state,s,rows,at){
     const w=state.waiting.find(x=>x.id===id)
     if(w)w.conflict=true
    }
+   const old=state.unparsed?.find(x=>x.id===id)
+   if(old&&!prior.conflict&&old.reason===r.reason&&Date.parse(old.at)>=Date.parse(state.since)&&Date.parse(old.at)<=Date.parse(at)&&queueReceipt(state,id,Date.parse(old.at),old.reason)){
+    state.unparsed=state.unparsed.filter(x=>x.id!==id)
+    state.unknown=Math.max(0,(state.unknown??1)-1)
+   }
    continue
   }
-  if(r.action!=='isle:use'||r.ok!==true||r.state!=='done'||r.code!=='OK')continue
+  if(!(r.action==='isle:use'||(r.action==='agency:none'&&typeof r.reason==='string'&&/^你[吃喝]了 /.test(r.reason)))||r.ok!==true||r.state!=='done'||r.code!=='OK')continue
   check(Number.isFinite(r.ts)&&r.ts>0,'invalid_receipt_time')
   const ms=Math.round(r.ts*1000)
   if(ms<Date.parse(state.since))continue
   check(ms<=Date.parse(at),'future_receipt')
   state.seen.push({id,stamp})
-  const m=typeof r.reason==='string'&&/^你吃了 ([1-9]\d{0,5}) 个([\p{L}\p{N}·（）()、 -]{1,48})$/u.exec(r.reason)
-  if(!m||m[2]!==m[2].trim()){
+  if(!queueReceipt(state,id,ms,r.reason)){
    state.unknown=(state.unknown??0)+1
    state.unparsed=[...(state.unparsed??[]),{id,at:new Date(ms).toISOString(),reason:typeof r.reason==='string'?r.reason.slice(0,180):''}].slice(-100)
-   continue
   }
-  state.waiting.push({id,name:m[2],count:Number(m[1]),at:new Date(ms).toISOString()})
  }
  // Only suggest the closest preceding purchase. Never treat buying as ingestion.
  const sorted=[...rows].sort((a,b)=>b.ts-a.ts||b.receipt_id-a.receipt_id)
@@ -97,7 +110,7 @@ export function issue(state,s,accept){
   const note=item.purchase?'相邻购买回执显示「'+item.purchase+'」，仅供参考。':ref?'店铺来自主人资料。':'店铺未知，不用补填。'
   accept({key:'fishbowl',eventId:'server:'+s.fishId+':'+item.id,actor:s.actor,name:item.name,kind:ref?.kind??'unknown',
    shop:hint??'店铺未提供',at:item.at,clock:'server',facts:{},amount:{value:item.count,unit:'portion'},
-   evidence:'岛上回执：你吃了 '+item.count+' 个'+item.name+'。'+note+'每个按一份计。',referenceFacts:ref?.facts??{},...(item.purchase?{purchaseHint:true}:{})})
+   evidence:'岛上回执：'+(item.reason??('你吃了 '+item.count+' 个'+item.name))+'。'+note+'每单位按一份计。',referenceFacts:ref?.facts??{},...(item.purchase?{purchaseHint:true}:{})})
   return false
  })
 }

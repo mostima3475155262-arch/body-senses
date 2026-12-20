@@ -103,6 +103,10 @@ function overlap(store,t){
  const r=t.receipt
  const independent=r.key==='fishbowl'&&r.clock==='server'?
    new Set(book(store).tickets.filter(x=>x.receipt.key==='fishbowl'&&x.receipt.clock==='server'&&x.receipt.actor===r.actor&&x.receipt.eventId!==r.eventId).map(x=>'ext-'+x.id)):new Set()
+ // A later manual meal may add a description in parentheses. Keep distinct server events independent.
+ if(r.key==='fishbowl'&&r.clock==='server'&&store.body.events.some(e=>
+  !e.id.startsWith('ext-')&&e.mealId&&Date.parse(e.at)>=Date.parse(r.at)&&Date.parse(e.at)-Date.parse(r.at)<=3600000&&
+  e.name.normalize('NFKC').replace(/[(][^()]*[)]$/u,'').trim()===r.name.normalize('NFKC').trim()))return true
  return store.body.events.some(e=>!independent.has(e.id)&&e.name.normalize('NFKC').trim()===r.name.normalize('NFKC').trim()&&
    Math.abs(Date.parse(e.at)-Date.parse(r.at))<=300000)
 }
@@ -134,7 +138,7 @@ export function decide(store,args,at,revision,timeGate){
    if(!r.facts.ingredients&&!r.facts.cooking&&references.has(r.name)){
     result.reference='常识参考，无法证明这一份的实际情况。'+references.get(r.name)
    }
-   result.guidance=(r.referenceFacts?'这是你在岛上已经入口的那一份。店铺可以未知，无须主人填表。自己选择分类，数量已带入。不知道味道可留白，拿不准可以稍后。':'')+'这是你在关联场所的经历。店家资料仅供参考。回到这一口，你最先留意到什么？闻香、口感和余味任选其一，也可以留白。想象与已知信息分开，不必回复主人。尚未记入身体。'
+   result.guidance=(r.referenceFacts?'请先核实本人确实吃喝过，单纯用掉不代表入口。已补记可 dismiss，店铺可以未知，无须主人填表。自己选择分类，数量已带入。不知道味道可留白，拿不准可以稍后。':'')+'这是你在关联场所的经历。店家资料仅供参考。回到这一口，你最先留意到什么？闻香、口感和余味任选其一，也可以留白。想象与已知信息分开，不必回复主人。尚未记入身体。'
   }
  }else{
   if(r.referenceFacts)check(t.tastedAt,'taste_first')

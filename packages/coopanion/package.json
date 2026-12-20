@@ -1,6 +1,6 @@
 {
   "name": "cortico-world-body",
-  "version": "0.4.0-beta.1",
+  "version": "0.4.0-beta.2",
   "description": "Independent meal, snack, beverage and water clocks with editable same-page settings",
   "type": "module",
   "main": "./src/index.ts",

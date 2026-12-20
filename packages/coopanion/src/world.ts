@@ -177,7 +177,7 @@ export class BodyWorld implements World {
   onTurnEnded(): void { void this.checkWake() }
   envPromptVars(): Record<string, string> {
     try { this.assertBodyBinding(); const service=this.clockService(),data=service.inbox.view()
-      const prompt=(data.tickets.some((t:any)=>t.state==='pending')?'有本人已入口的待体验小票。用 body_external list 查看，taste 后按自己的经历选择分类并 confirm，已有数量沿用。店铺、口味可未知，不用请主人填表或再记一次。拿不准可 later。':'')+
+      const prompt=(data.tickets.some((t:any)=>t.state==='pending')?'有待核对、待体验小票。先确认本人确实入口，已补记请 dismiss。用 body_external list 查看，taste 后按自己的经历选择分类并 confirm，已有数量沿用。店铺、口味可未知，不用请主人填表或再记一次。拿不准可 later。':'')+
         (data.memories.some((m:any)=>m.state==='pending')?'有岛上行程线索，可用 body_island_recall 查看，不改计时。':'')
       return { 'body.now': service.environmentPrompt()+'\n'+prompt } }
     catch (error: any) { return { 'body.now': `身体记录暂不可用：${error?.message ?? error}。不要把未知时间当作已经吃喝，也不要编造身体记录。` } }

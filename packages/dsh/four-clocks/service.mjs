@@ -17,7 +17,7 @@ import {createReminderActionAuthority,ACTION_TOKEN_TTL_MS} from './reminder-acti
 import {projectClockStatus,projectTodaySummary} from './status-view.mjs'
 
 import {defaults,validatePolicy,changePolicy,customize,muted} from './owner.mjs'
-export const BUILD='0.4.0-beta.1'
+export const BUILD='0.4.0-beta.2'
 const clone=v=>structuredClone(v)
 const digest=b=>createHash('sha256').update(b).digest('hex')
 const object=(v,allowed)=>{
