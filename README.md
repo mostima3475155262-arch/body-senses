@@ -1,5 +1,13 @@
 # 身体 · Body Senses
 
+> **Coopanion 用户请看这里**
+>
+> [新版独立仓库及安装说明](https://github.com/mostima3475155262-arch/body-senses-coopanion) · [下载身体通用版 0.5.0-beta.8（ZIP）](https://github.com/mostima3475155262-arch/body-senses-coopanion/archive/d08d96334141bf6b315db51cd4b0806edfae9959.zip)
+>
+> 新版支持在「提醒会这样说」里编辑五条文案，仅限非商业使用。解压后，以包含 package.json 的目录为插件根目录。原版 Coopanion 0.2.30 的伙伴工具和主动提醒受限。
+>
+> 已有档案请先看新版升级说明，保留原程序和档案，勿直接覆盖或重新建档。下方为旧合并版说明，DSH 用户仍可按原步骤使用。
+
 给 AI 伙伴的吃喝记录、生活提醒和感官体验插件。支持 **DeepSeek Harness（DSH）** 与 **Coopanion**，两个版本各自保存数据。
 
 **0.4.0-beta.2 · 首次公开测试版**　适合新档案。需要 Node.js 22.18 或更新版本及兼容宿主。两个宿主分别安装，选自己使用的就好。
