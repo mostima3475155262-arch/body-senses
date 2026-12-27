@@ -1,12 +1,15 @@
 # 身体 · Body Senses
 
-> **Coopanion 用户请看这里**
+> **新版下载与安装说明**
 >
-> [新版独立仓库及安装说明](https://github.com/mostima3475155262-arch/body-senses-coopanion) · [下载身体通用版 0.5.0-beta.8（ZIP）](https://github.com/mostima3475155262-arch/body-senses-coopanion/archive/d08d96334141bf6b315db51cd4b0806edfae9959.zip)
+> | 使用的客户端 | 安装与升级 | 固定版本下载 |
+> | --- | --- | --- |
+> | DeepSeek Harness（DSH） | [DSH 独立仓库](https://github.com/mostima3475155262-arch/body-senses-dsh) | [0.4.1-beta.3 ZIP](https://github.com/mostima3475155262-arch/body-senses-dsh/archive/ebcee9284b8d807a1a887e1aee43391dfa75ca3c.zip) |
+> | Coopanion | [Coopanion 独立仓库](https://github.com/mostima3475155262-arch/body-senses-coopanion) | [0.5.0-beta.9 ZIP](https://github.com/mostima3475155262-arch/body-senses-coopanion/archive/dc1bfc0b9c9a6db344986b773035cec36317bff7.zip) |
 >
-> 新版支持在「提醒会这样说」里编辑五条文案，仅限非商业使用。解压后，以包含 package.json 的目录为插件根目录。原版 Coopanion 0.2.30 的伙伴工具和主动提醒受限。
+> 两版都精简了日常身体提示和工具回执，支持续记未结束的零食和饮水分餐。需要明细时可查 body_status。Coopanion 版仅限非商业使用，原版客户端 0.2.30 的伙伴工具和主动提醒受限。
 >
-> 已有档案请先看新版升级说明，保留原程序和档案，勿直接覆盖或重新建档。下方为旧合并版说明，DSH 用户仍可按原步骤使用。
+> 解压后以包含 package.json 的目录为插件根目录。已有档案请先阅读对应仓库的升级说明，保留旧程序和档案，勿直接覆盖或重新建档。下方仅保留旧合并版说明。
 
 给 AI 伙伴的吃喝记录、生活提醒和感官体验插件。支持 **DeepSeek Harness（DSH）** 与 **Coopanion**，两个版本各自保存数据。
 
