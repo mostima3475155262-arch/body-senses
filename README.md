@@ -4,10 +4,10 @@
 >
 > | 使用的客户端 | 安装与升级 | 固定版本下载 |
 > | --- | --- | --- |
-> | DeepSeek Harness（DSH） | [DSH 独立仓库](https://github.com/mostima3475155262-arch/body-senses-dsh) | [0.4.1-beta.3 ZIP](https://github.com/mostima3475155262-arch/body-senses-dsh/archive/ebcee9284b8d807a1a887e1aee43391dfa75ca3c.zip) |
-> | Coopanion | [Coopanion 独立仓库](https://github.com/mostima3475155262-arch/body-senses-coopanion) | [0.5.0-beta.9 ZIP](https://github.com/mostima3475155262-arch/body-senses-coopanion/archive/dc1bfc0b9c9a6db344986b773035cec36317bff7.zip) |
+> | DeepSeek Harness（DSH） | [DSH 独立仓库](https://github.com/mostima3475155262-arch/body-senses-dsh) | [0.4.1-beta.5 ZIP](https://github.com/mostima3475155262-arch/body-senses-dsh/archive/88fb9a346d10afc18fa6e49aa7c62bb87455f94a.zip) |
+> | Coopanion | [Coopanion 独立仓库](https://github.com/mostima3475155262-arch/body-senses-coopanion) | [0.5.0-beta.11 ZIP](https://github.com/mostima3475155262-arch/body-senses-coopanion/archive/2419178aaea2c2b0f3f3d5c7e2315e162a3e8710.zip) |
 >
-> 两版都精简了日常身体提示和工具回执，支持续记未结束的零食和饮水分餐。需要明细时可查 body_status。Coopanion 版仅限非商业使用，原版客户端 0.2.30 的伙伴工具和主动提醒受限。
+> 两版均支持 Windows 开机校时自动复核。核对期间保留历史，暂缓计时与提醒。关联场所小票明确记录本人已吃或已喝时，按发生日期列入「今天吃喝」的待分类区，确认分类后再更新计时。Coopanion 版仅限非商业使用，原版客户端 0.2.30 的伙伴工具和主动提醒受限。
 >
 > 解压后以包含 package.json 的目录为插件根目录。已有档案请先阅读对应仓库的升级说明，保留旧程序和档案，勿直接覆盖或重新建档。下方仅保留旧合并版说明。
 
