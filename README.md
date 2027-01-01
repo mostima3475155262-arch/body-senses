@@ -9,6 +9,8 @@
 >
 > Coopanion 也可从 npm 获取 [cortico-world-body@0.5.0-beta.12](https://www.npmjs.com/package/cortico-world-body/v/0.5.0-beta.12)。在扩展市场查找 `cortico-world-body`。首次使用请按独立仓库说明建档，已有档案请先按升级步骤备份和迁移。
 >
+> **通过 pnpm 安装 Coopanion 扩展时**，请在含有 `node_modules` 的扩展目录运行 `node -p "require('node:fs').realpathSync('node_modules/cortico-world-body')"`，进入输出的实际目录后再按说明操作。直接从链接路径调用脚本可能跳过建档。首次使用请确认终端显示「新档案已建立」。已有档案请使用升级步骤，先备份旧程序的实际目录和档案，勿重复建档。
+>
 > 两版都修复了 Windows 下长期运行时微小时差累积造成的误停，并增加每 20 天一次的内部偏差复核。近期系统同步可靠且计时平稳时才校准，暂时无法核实时稍后重试。插件不改 Windows 设置，也不改吃喝记录和提醒起点。
 >
 > 开机日期异常时仍会保留历史，等待 Windows 校时并暂缓计时与提醒。关联场所小票明确记录本人已吃或已喝时，按发生日期列入「今天吃喝」的待分类区，确认分类后再更新计时。Coopanion 版仅限非商业使用，原版客户端 0.2.30 的伙伴工具和主动提醒受限。
