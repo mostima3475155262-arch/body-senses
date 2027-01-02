@@ -4,10 +4,12 @@
 >
 > | 使用的客户端 | 安装与升级 | 固定版本下载 |
 > | --- | --- | --- |
-> | DeepSeek Harness（DSH） | [DSH 独立仓库](https://github.com/mostima3475155262-arch/body-senses-dsh) | [0.4.1-beta.6 ZIP](https://github.com/mostima3475155262-arch/body-senses-dsh/archive/87e482212a6f8237671dc43029935a6a8ef3154d.zip) |
-> | Coopanion | [Coopanion 独立仓库](https://github.com/mostima3475155262-arch/body-senses-coopanion) | [0.5.0-beta.12 ZIP](https://github.com/mostima3475155262-arch/body-senses-coopanion/archive/39c93ca3856239bcc8be28c5c9e3d5a55beb4b9e.zip) |
+> | DeepSeek Harness（DSH） | [DSH 独立仓库](https://github.com/mostima3475155262-arch/body-senses-dsh) | [0.4.1-beta.7 ZIP](https://github.com/mostima3475155262-arch/body-senses-dsh/archive/63c16238ff5c9051730bbf874628ed027b04f44a.zip) |
+> | Coopanion | [Coopanion 独立仓库](https://github.com/mostima3475155262-arch/body-senses-coopanion) | [0.5.0-beta.13 ZIP](https://github.com/mostima3475155262-arch/body-senses-coopanion/archive/406a8f253cc9f9362d0c7cac82e25f1d6e78951e.zip) |
 >
-> Coopanion 也可从 npm 获取 [cortico-world-body@0.5.0-beta.12](https://www.npmjs.com/package/cortico-world-body/v/0.5.0-beta.12)。在扩展市场查找 `cortico-world-body`。首次使用请按独立仓库说明建档，已有档案请先按升级步骤备份和迁移。
+> **随手吃喝**　读书、玩游戏或忙别的事时，伙伴可以顺手尝几口，也可以不吃。准备好不算入口，吃到一半可以放下再续。零食不会重置正餐计时。这个功能不监控屏幕，也不增加定时提醒。
+>
+> Coopanion 也可从 npm 获取 [cortico-world-body@0.5.0-beta.13](https://www.npmjs.com/package/cortico-world-body/v/0.5.0-beta.13)。在扩展市场查找 `cortico-world-body`。首次使用请按独立仓库说明建档，已有档案请先按升级步骤备份和迁移。
 >
 > **通过 pnpm 安装 Coopanion 扩展时**，请在含有 `node_modules` 的扩展目录运行 `node -p "require('node:fs').realpathSync('node_modules/cortico-world-body')"`，进入输出的实际目录后再按说明操作。直接从链接路径调用脚本可能跳过建档。首次使用请确认终端显示「新档案已建立」。已有档案请使用升级步骤，先备份旧程序的实际目录和档案，勿重复建档。
 >
